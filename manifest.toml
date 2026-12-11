@@ -1,0 +1,111 @@
+schema-version = 1
+
+[package]
+title = "Vega TS Player Lab"
+version = "0.1.0"
+build-number = 1
+id = "com.liuhui.vegatsplayerlab"
+
+[os.version]
+min = "1.2"
+target = "1.2"
+
+[needs]
+[[needs.module]]
+id = "/com.amazon.vega.os@IVega_1_2"
+
+[[needs.privilege]]
+id = "com.amazon.privilege.security.webdom"
+
+[[needs.privilege]]
+id = "com.amazon.privilege.network.internet"
+
+[[needs.module]]
+id = "/com.amazon.kepler.kepler_media_controls_1@IKeplerMediaControls_0"
+
+[[needs.module]]
+id = "/com.amazon.kepler.keplermediadescriptor_1@IKeplermediadescriptor_1"
+
+[[needs.module]]
+id = "/com.amazon.kepler.keplerscript_4@IKeplerScript_0"
+
+[[needs.module]]
+id = "/com.amazon.kepler.w3cmedia_2@IW3cmedia_3"
+
+
+
+
+
+[wants]
+[[wants.module]]
+id = "/com.amazon.kepler.net.net_manager@INetManager"
+
+[[wants.service]]
+id = "com.amazon.mediametrics.service"
+
+[[wants.service]]
+id = "com.amazon.media.server"
+
+[[wants.service]]
+id = "com.amazon.gipc.uuid.*"
+
+[[wants.service]]
+id = "com.amazon.media.playersession.service"
+
+[[wants.service]]
+id = "com.amazon.mediabuffer.service"
+
+[[wants.service]]
+id = "com.amazon.mediatransform.service"
+
+[[wants.service]]
+id = "com.amazon.audio.stream"
+
+[[wants.service]]
+id = "com.amazon.audio.control"
+
+[[wants.privilege]]
+id = "com.amazon.devconf.privilege.accessibility"
+
+[offers]
+[[offers.service]]
+id = "com.amazon.gipc.uuid.*"
+
+[components]
+[[components.interactive]]
+id = "com.liuhui.vegatsplayerlab.main"
+runtime-module = "/com.amazon.kepler.runtime.react_native_kepler_4@IReactNativeKepler_0"
+launch-type = "singleton"
+categories = ["com.amazon.category.main", "com.amazon.category.kepler.media"]
+
+[network-traffic-policy.cleartext]
+allowed-domains = ["*"]
+
+[[extras]]
+key = "interface.provider"
+component-id = "com.liuhui.vegatsplayerlab.main"
+
+[extras.value.application]
+[[extras.value.application.interface]]
+interface_name = "com.amazon.kepler.media.IMediaPlaybackServer"
+command_options = [
+  "Play",
+  "Pause",
+  "Stop",
+  "Seek",
+  "FastForward",
+  "Rewind",
+  "SkipForward",
+  "SkipBackward",
+]
+attribute_options = [
+  "ActiveMediaId",
+  "AvailableActions",
+  "CurrentState",
+  "Duration",
+  "PlaybackSpeed",
+  "SeekRangeEnd",
+  "SeekRangeStart",
+  "StartTime",
+]
+features = ["AdvancedSeek", "VariableSpeed"]

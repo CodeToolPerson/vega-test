@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00.500 --> 00:05.000
+[LAB] External VTT OK — 外挂字幕测试
+
+00:05.000 --> 00:12.000
+[LAB] addTextTrack + KeplerCaptionsView
+
+00:12.000 --> 00:25.000
+[LAB] Si tu vois ceci, URL mode 外挂字幕可用
